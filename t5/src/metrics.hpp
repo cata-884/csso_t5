@@ -1,19 +1,12 @@
 #pragma once
-
-#include <Windows.h>
+#include <string>
+#include "llm_client.hpp"
 
 namespace t5
 {
-class Stopwatch
-{
-public:
-	bool Start();
-	bool Stop();
-	double ElapsedMilliseconds() const;
-
-private:
-	LARGE_INTEGER start_{};
-	LARGE_INTEGER end_{};
-	LARGE_INTEGER frequency_{};
-};
+// Adauga o linie in metrics.tsv si salveaza transcriptul.
+bool SaveResult(const std::string& command, const ChatRequest& request, const ChatResult& result);
+bool ReadUtf8File(const std::wstring& path, std::string& data);
+// returneaza codul de iesire; verdict = raspunsul serverului
+int SendReport(const HttpClient& http, const std::string& studentId, std::string& verdict);
 }
