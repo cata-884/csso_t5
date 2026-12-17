@@ -1,18 +1,15 @@
+// STUB temporar: Developer A il inlocuieste cu implementarea WinHTTP.
 #include "http_client.hpp"
 
 namespace t5
 {
-bool HttpClient::Send(const HttpRequest& request, HttpResponse& response) const
+void HttpClient::Send(const HttpRequest&, HttpResponse& response) const
 {
-	(void)request;
-	(void)response;
-	return false;
+    response = {};
 }
 
-bool HttpClient::Stream(const HttpRequest& request, const ResponseChunkCallback& onChunk) const
+void HttpClient::Stream(const HttpRequest&, const ResponseChunkCallback&, HttpResponse& response) const
 {
-	(void)request;
-	(void)onChunk;
-	return false;
+    response = {};
 }
 }
