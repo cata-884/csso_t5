@@ -1,0 +1,62 @@
+;;; CssoProtector.inf — INF skeleton for the "Directory Protector" minifilter.
+;;; Adapted from the official Microsoft sample (filesys/miniFilter/scanner). Complete it and
+;;; test it ONLY in a VM. Altitude 268990 is a FREE value in the Content Screener group
+;;; (260000-269999), chosen for DEVELOPMENT/TEST; check the "Allocated Altitudes" list.
+[Version]
+Signature   = "$Windows NT$"
+Class       = "ContentScreener"                          ; the appropriate group for a filter that denies operations
+ClassGuid   = {3e3f0674-c83c-4558-bb26-9820e1eba5c5}
+Provider    = %ProviderString%
+DriverVer   =
+CatalogFile = CssoProtector.cat
+PnpLockdown = 1
+
+[SourceDisksFiles]
+CssoProtector.sys = 1,,
+
+[SourceDisksNames]
+1 = %DiskId1%,,,
+
+[DestinationDirs]
+DefaultDestDir          = 13            ; driver store
+MiniFilter.DriverFiles  = 13
+
+;; DefaultInstall must be decorated with the target architecture and version (primitive driver).
+[DefaultInstall.NTamd64.10.0...25952]
+OptionDesc = %ServiceDescription%
+CopyFiles  = MiniFilter.DriverFiles
+
+[DefaultInstall.NTamd64.10.0...25952.Services]
+AddService = %ServiceName%,,MiniFilter.Service
+
+[MiniFilter.Service]
+DisplayName    = %ServiceName%
+Description    = %ServiceDescription%
+ServiceBinary  = %13%\%DriverName%.sys
+Dependencies   = "FltMgr"
+ServiceType    = 2                       ; SERVICE_FILE_SYSTEM_DRIVER
+StartType      = 3                       ; SERVICE_DEMAND_START
+ErrorControl   = 1                       ; SERVICE_ERROR_NORMAL
+LoadOrderGroup = "FSFilter Content Screener"
+AddReg         = MiniFilter.AddRegistry
+
+[MiniFilter.AddRegistry]
+HKR,,"DebugFlags",0x00010001,0x0
+HKR,,"SupportedFeatures",0x00010001,0x3
+HKR,"Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+[MiniFilter.DriverFiles]
+%DriverName%.sys
+
+[Strings]
+ProviderString     = "CSSO (student)"
+ServiceDescription = "CssoProtector - directory protector (CSSO test)"
+ServiceName        = "CssoProtector"
+DriverName         = "CssoProtector"
+DiskId1            = "CssoProtector Installation Disk"
+DefaultInstance    = "CssoProtector Instance"
+Instance1.Name     = "CssoProtector Instance"
+Instance1.Altitude = "268990"
+Instance1.Flags    = 0x0                 ; 0x0 = attach to all volumes

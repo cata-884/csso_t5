@@ -1,0 +1,19 @@
+# Assignment 5 — prompts for the batch command (UTF-8)
+# Format: <scenario><TAB><stream: 0 or 1><TAB><prompt>. Lines starting with # are ignored.
+ok	0	What is a handle in Windows?
+ok	1	Briefly explain the role of a message loop.
+slow	1	Why does the time to first token matter?
+unicode	1	Write a text with diacritics: café naïve Ω.
+unicode	0	The same question, without streaming: café naïve Ω.
+429	1	What does HTTP code 429 mean?
+500	0	What do you do after a 500 error?
+503	1	How do you interpret Retry-After given as a date?
+exhausted	0	When does the client give up?
+truncated	1	How do you detect an incomplete SSE stream?
+disconnected	1	What happens if the connection closes?
+invalid_json	0	Response with invalid JSON.
+invalid_json	1	SSE chunk with invalid JSON.
+large	1	Response too large, streamed.
+large	0	Response too large, in one piece.
+timeout	0	The server does not respond.
+stalled	1	The server stops in the middle of the stream.

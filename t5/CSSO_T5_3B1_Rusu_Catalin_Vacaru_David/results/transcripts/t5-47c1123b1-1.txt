@@ -1,0 +1,1 @@
+Hello, 310910401RSL211045! Your question has 28 characters. A handle is an opaque reference to an object managed by the kernel; it is closed exactly once, by its owner. [code:ccb8104a]

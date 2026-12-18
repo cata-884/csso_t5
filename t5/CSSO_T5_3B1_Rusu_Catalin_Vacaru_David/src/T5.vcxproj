@@ -57,7 +57,6 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <PreprocessorDefinitions>UNICODE;_UNICODE;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -72,9 +71,9 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="http_client.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="config.cpp" />
-    <ClCompile Include="http_client.cpp" />
     <ClCompile Include="retry.cpp" />
     <ClCompile Include="llm_client.cpp" />
     <ClCompile Include="sse_parser.cpp" />

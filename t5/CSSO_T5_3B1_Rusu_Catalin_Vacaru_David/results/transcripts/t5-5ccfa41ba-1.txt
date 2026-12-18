@@ -1,0 +1,1 @@
+Hello, 310910401RSL211045! Your question has 5 characters. A thread that waits with WaitForMultipleObjects can react both to the completion of the operation and to a cancellation request. [code:4d447517]

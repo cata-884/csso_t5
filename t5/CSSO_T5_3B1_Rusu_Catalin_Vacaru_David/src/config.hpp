@@ -12,6 +12,7 @@ struct Config
 	std::wstring apiBase;
 	std::wstring apiKey;
 	std::wstring studentId;
+	std::wstring validationError;
 };
 
 bool LoadConfig(Config& config);
